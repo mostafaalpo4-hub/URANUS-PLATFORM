@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Uranus | أورانوس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        /* الأساسيات الفنية */
+        :root {
+            --glass: rgba(255, 255, 255, 0.1);
+            --uranus-blue: #0c2461;
+            --accent: #00d2ff;
+            --gold: #f1c40f;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at center, #1e3799 0%, #000 100%);
+            color: white; overflow: hidden;
+        }
+
+        /* خلفية النجوم المتحركة */
+        .stars-bg {
+            position: fixed; inset: 0;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            z-index: -1; animation: moveStars 100s linear infinite;
+        }
+        @keyframes moveStars { from {background-position: 0 0;} to {background-position: 10000px 10000px;} }
+
+        /* شاشة الدخول الاحترافية */
+        .auth-overlay {
+            position: fixed; inset: 0; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(15px);
+        }
+        .auth-card {
+            background: var(--glass); padding: 50px; border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2); text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5); width: 350px;
+        }
+        .auth-card h1 { font-size: 3rem; margin: 0; color: var(--accent); text-shadow: 0 0 20px var(--accent); }
+        .auth-card input {
+            width: 100%; padding: 15px; margin: 15px 0; border-radius: 15px;
+            border: none; background: rgba(255,255,255,0.05); color: white; outline: none;
+        }
+        .auth-card button {
+            width: 100%; padding: 15px; border-radius: 15px; border: none;
+            background: linear-gradient(45deg, var(--accent), #3a1c71);
+            color: white; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+
+        /* واجهة التطبيق الرئيسية */
+        .app-container {
+            display: none; height: 100vh; display: flex;
+            backdrop-filter: blur(5px);
+        }
+        .sidebar {
+            width: 350px; background: rgba(0, 0, 0, 0.4);
+            border-left: 1px solid var(--glass); display: flex; flex-direction: column;
+        }
+        .chat-main { flex: 1; display: flex; flex-direction: column; position: relative; }
+
+        /* قائمة الأصدقاء */
+        .contact-item {
+            padding: 20px; border-bottom: 1px solid var(--glass);
+            transition: 0.3s; cursor: pointer; display: flex; align-items: center; gap: 15px;
+        }
+        .contact-item:hover { background: var(--glass); }
+        .avatar {
+            width: 55px; height: 55px; border-radius: 50%;
+            background: linear-gradient(var(--accent), var(--uranus-blue));
+            display: flex; align-items: center; justify-content: center; font-weight: bold;
+        }
+
+        /* واجهة المكالمة السينمائية */
+        #callWindow {
+            display: none; position: fixed; inset: 0; z-index: 20000;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(20px);
+        }
+        #remoteVideo { width: 100%; height: 100%; object-fit: cover; }
+        #localVideo {
+            position: absolute; top: 30px; right: 30px; width: 150px;
+            border-radius: 20px; border: 2px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent);
+        }
+        .call-overlay-info {
+            position: absolute; top: 50px; left: 50%; transform: translateX(-50%);
+            text-align: center; pointer-events: none;
+        }
+        .call-controls {
+            position: absolute; bottom: 50px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 30px;
+        }
+        .btn-round {
+            width: 70px; height: 70px; border-radius: 50%; border: none;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; transition: 0.3s; color: white;
+            background: var(--glass); border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-round:hover { transform: scale(1.1); background: rgba(255,255,255,0.2); }
+        .btn-end { background: #ff4757 !important; width: 100px; border-radius: 35px; }
+
+        /* الشات */
+        .msg-area { flex: 1; padding: 30px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .bubble {
+            padding: 15px 25px; border-radius: 20px; max-width: 60%;
+            backdrop-filter: blur(10px); line-height: 1.6;
+        }
+        .sent { align-self: flex-start; background: rgba(0, 210, 255, 0.2); border: 1px solid var(--accent); }
+        .received { align-self: flex-end; background: var(--glass); }
+
+        .input-bar { padding: 25px; display: flex; gap: 15px; background: rgba(0,0,0,0.3); }
+        .input-bar input {
+            flex: 1; padding: 15px; border-radius: 30px; border: 1px solid var(--glass);
+            background: transparent; color: white; outline: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<div id="loginSection" class="auth-overlay">
+    <div class="auth-card">
+        <div style="font-size: 50px; margin-bottom: 10px;">🪐</div>
+        <h1>URANUS</h1>
+        <p style="opacity: 0.7;">أهلاً بك في الفضاء الخاص بك</p>
+        <input type="email" id="logEmail" placeholder="البريد الإلكتروني">
+        <input type="password" id="logPass" placeholder="كلمة المرور">
+        <button onclick="handleLogin()">دخول آمن</button>
+        <p onclick="showReg(true)" style="cursor:pointer; font-size: 13px; margin-top: 20px;">إنشاء هوية جديدة في أورانوس</p>
+    </div>
+</div>
+
+<div id="regSection" class="auth-overlay" style="display:none;">
+    <div class="auth-card">
+        <h1>انضم إلينا</h1>
+        <input type="text" id="regName" placeholder="الاسم المستعار">
+        <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
+        <input type="password" id="regPass" placeholder="كلمة المرور">
+        <button onclick="handleRegister()">تفعيل الحساب</button>
+        <p onclick="showReg(false)" style="cursor:pointer; font-size: 13px; margin-top: 20px;">لديك حساب بالفعل؟</p>
+    </div>
+</div>
+
+<div id="callWindow">
+    <div class="call-overlay-info">
+        <h2 id="callName" style="margin:0; letter-spacing: 5px;">NAME</h2>
+        <div id="callTimer" style="color: var(--accent); font-weight: bold; font-size: 20px;">00:00</div>
+    </div>
+    <video id="remoteVideo" autoplay playsinline></video>
+    <video id="localVideo" autoplay muted playsinline></video>
+    <div class="call-controls">
+        <button class="btn-round" onclick="toggleMic()"><i class="fas fa-microphone"></i></button>
+        <button class="btn-round btn-end" onclick="terminateCall()"><i class="fas fa-phone-slash"></i></button>
+        <button class="btn-round" onclick="toggleCam()"><i class="fas fa-video"></i></button>
+    </div>
+</div>
+
+<div id="app" class="app-container" style="display:none;">
+    <div class="sidebar">
+        <div style="padding: 30px; border-bottom: 1px solid var(--glass);">
+            <h2 id="myNameDisplay" style="color: var(--accent); margin:0;">...</h2>
+            <div style="display:flex; margin-top:15px; gap:10px;">
+                <input type="text" id="searchInp" placeholder="بحث عن شخص..." style="flex:1; background:rgba(255,255,255,0.05); border:none; padding:10px; border-radius:10px; color:white;">
+                <button onclick="handleSearch()" style="background:var(--accent); border:none; border-radius:10px; padding:0 15px;"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div id="contactsList" style="flex:1; overflow-y:auto;"></div>
+    </div>
+    
+    <div class="chat-main">
+        <div style="padding: 20px; background: rgba(0,0,0,0.2); display:flex; justify-content:space-between; align-items:center;">
+            <b id="chatHeader" style="font-size: 20px;">أورانوس</b>
+            <div id="callButtons" style="display:none; gap:25px;">
+                <i class="fas fa-video" onclick="initiateCall('video')" style="font-size: 24px; color: var(--accent); cursor:pointer;"></i>
+                <i class="fas fa-phone" onclick="initiateCall('audio')" style="font-size: 24px; color: #2ed573; cursor:pointer;"></i>
+            </div>
+        </div>
+        <div id="chatMsgs" class="msg-area"></div>
+        <div class="input-bar">
+            <input type="text" id="msgInp" placeholder="ارسل رسالة عبر النجوم...">
+            <button onclick="handleSend()" style="background:var(--accent); border:none; border-radius:50%; width:50px; height:50px; color:white;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    // --- سيتم وضع كود الـ Firebase والـ PeerJS هنا بنفس المنطق السابق ---
+    // (استخدم نفس أكواد JavaScript التي أعددناها سابقاً للربط)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAt-dpagbMX2z0lz2gcdkXivdm5Edur7eQ",
+        authDomain: "chat-6454a.firebaseapp.com",
+        projectId: "chat-6454a",
+        storageBucket: "chat-6454a.firebasestorage.app",
+        messagingSenderId: "731266755245",
+        appId: "1:731266755245:web:dddcf1f8d3710af451b424"
+    };
+
+    const fb = initializeApp(firebaseConfig);
+    const db = getFirestore(fb);
+    const auth = getAuth(fb);
+
+    let myUID, myName, toUID, toName, myPeer, myStream, currentCall, callInterval;
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            myUID = user.uid;
+            const snap = await getDoc(doc(db, "uids", myUID));
+            if (snap.exists()) {
+                myName = snap.data().username;
+                document.getElementById('myNameDisplay').innerText = myName;
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('app').style.display = 'flex';
+                setupPeer();
+                listenToRecent();
+            }
+        }
+    });
+
+    function setupPeer() {
+        myPeer = new Peer();
+        myPeer.on('open', async (id) => {
+            await setDoc(doc(db, "uids", myUID), { peerId: id }, { merge: true });
+        });
+        myPeer.on('call', async (call) => {
+            if (confirm("مكالمة واردة من أورانوس.. هل تجيب؟")) {
+                myStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                document.getElementById('localVideo').srcObject = myStream;
+                call.answer(myStream);
+                openCallUI(call);
+            }
+        });
+    }
+
+    window.initiateCall = async (type) => {
+        const snap = await getDoc(doc(db, "uids", toUID));
+        const remoteId = snap.data().peerId;
+        myStream = await navigator.mediaDevices.getUserMedia({ video: type==='video', audio: true });
+        document.getElementById('localVideo').srcObject = myStream;
+        const call = myPeer.call(remoteId, myStream);
+        openCallUI(call);
+    };
+
+    function openCallUI(call) {
+        currentCall = call;
+        document.getElementById('callWindow').style.display = 'block';
+        document.getElementById('callName').innerText = toName.toUpperCase();
+        call.on('stream', (remoteStream) => {
+            document.getElementById('remoteVideo').srcObject = remoteStream;
+            let s = 0;
+            callInterval = setInterval(() => {
+                s++;
+                let m = Math.floor(s/60);
+                document.getElementById('callTimer').innerText = `${m}:${s%60 < 10 ? '0'+s%60 : s%60}`;
+            }, 1000);
+        });
+    }
+
+    window.terminateCall = () => {
+        if(currentCall) currentCall.close();
+        if(myStream) myStream.getTracks().forEach(t => t.stop());
+        document.getElementById('callWindow').style.display = 'none';
+        clearInterval(callInterval);
+    };
+
+    window.handleLogin = () => signInWithEmailAndPassword(auth, logEmail.value, logPass.value);
+    window.handleRegister = async () => {
+        const n = regName.value.trim();
+        const res = await createUserWithEmailAndPassword(auth, regEmail.value, regPass.value);
+        await setDoc(doc(db, "users", n.toLowerCase()), { uid: res.user.uid });
+        await setDoc(doc(db, "uids", res.user.uid), { username: n });
+        location.reload();
+    };
+    window.handleSearch = async () => {
+        const s = searchInp.value.trim().toLowerCase();
+        const d = await getDoc(doc(db, "users", s));
+        if (d.exists()) openChat(d.data().uid, s);
+    };
+    window.openChat = (uid, name) => {
+        toUID = uid; toName = name;
+        chatHeader.innerText = toName;
+        callButtons.style.display = 'flex';
+        loadMessages();
+    };
+    window.handleSend = async () => {
+        const txt = msgInp.value; if (!txt) return;
+        const cid = [myUID, toUID].sort().join("_");
+        await addDoc(collection(db, "chats"), { txt, from: myUID, to: toUID, cid: cid, time: Date.now() });
+        msgInp.value = "";
+    };
+    function listenToRecent() {
+        onSnapshot(query(collection(db, "recent", myUID, "contacts"), orderBy("time", "desc")), (snap) => {
+            contactsList.innerHTML = "";
+            snap.forEach(d => {
+                const c = d.data();
+                const div = document.createElement('div');
+                div.className = 'contact-item';
+                div.onclick = () => openChat(d.id, c.name);
+                div.innerHTML = `<div class="avatar">${c.name[0]}</div><div><b>${c.name}</b></div>`;
+                contactsList.appendChild(div);
+            });
+        });
+    }
+    function loadMessages() {
+        const cid = [myUID, toUID].sort().join("_");
+        onSnapshot(query(collection(db, "chats"), orderBy("time")), (snap) => {
+            chatMsgs.innerHTML = "";
+            snap.forEach(d => {
+                const m = d.data();
+                if (m.cid === cid) {
+                    const div = document.createElement('div');
+                    div.className = `bubble ${m.from === myUID ? 'sent' : 'received'}`;
+                    div.innerText = m.txt;
+                    chatMsgs.appendChild(div);
+                }
+            });
+            chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        });
+    }
+    window.showReg = (v) => {
+        document.getElementById('loginSection').style.display = v ? 'none' : 'flex';
+        document.getElementById('regSection').style.display = v ? 'flex' : 'none';
+    };
+</script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
