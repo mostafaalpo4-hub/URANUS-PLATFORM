@@ -3,272 +3,562 @@
 
   <head>
     <meta charset="UTF-8">
-    <title>URANUS PLATFORM 😍</title>
+    <title>URANUS PLATFORM 😇</title>
     
 
   </head>
     
   <body>
   <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Uranus | أورانوس</title>
+
+    <title>Uranus Ultra Pro - Live Calls</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+
     <style>
+
         :root {
-            --glass: rgba(255, 255, 255, 0.1);
-            --uranus-blue: #0c2461;
+
+            --uranus-blue: #051937;
+
             --accent: #00d2ff;
+
+            --online: #2ecc71;
+
+            --glass: rgba(255, 255, 255, 0.05);
+
+            --glass-border: rgba(255, 255, 255, 0.15);
+
         }
 
-        body, html {
-            margin: 0; padding: 0; height: 100%;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: radial-gradient(circle at center, #1e3799 0%, #000 100%);
-            color: white; overflow: hidden;
-        }
+        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle at center, #102a4d 0%, #000 100%); color: white; overflow: hidden; }
 
-        .stars-bg {
-            position: fixed; inset: 0;
-            background: url('https://www.transparenttextures.com/patterns/stardust.png');
-            z-index: -1; animation: moveStars 100s linear infinite;
-        }
-        @keyframes moveStars { from {background-position: 0 0;} to {background-position: 10000px 10000px;} }
+        .stars-bg { position: fixed; inset: 0; background: url('https://www.transparenttextures.com/patterns/stardust.png'); z-index: -1; opacity: 0.4; }
 
-        .auth-overlay {
-            position: fixed; inset: 0; z-index: 9999;
-            display: flex; align-items: center; justify-content: center; backdrop-filter: blur(15px);
-        }
-        .auth-card {
-            background: var(--glass); padding: 40px; border-radius: 30px;
-            border: 1px solid rgba(255,255,255,0.2); text-align: center; width: 320px;
-        }
-        .auth-card input {
-            width: 100%; padding: 12px; margin: 10px 0; border-radius: 15px; box-sizing: border-box;
-            border: none; background: rgba(255,255,255,0.05); color: white; outline: none;
-        }
-        .auth-card button {
-            width: 100%; padding: 12px; border-radius: 15px; border: none;
-            background: linear-gradient(45deg, var(--accent), #3a1c71); color: white; cursor: pointer;
-        }
+        .modal-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; }
 
-        .app-container { display: none; height: 100vh; width: 100vw; display: flex; position: relative; }
+        .modal-card { background: rgba(10, 30, 60, 0.95); border: 1px solid var(--glass-border); border-radius: 25px; padding: 35px; width: 85%; max-width: 380px; text-align: center; }
 
-        .sidebar {
-            width: 350px; background: rgba(0, 0, 0, 0.6);
-            border-left: 1px solid var(--glass); display: flex; flex-direction: column; z-index: 5;
-        }
+        .btn-main { background: linear-gradient(45deg, var(--accent), #0072ff); border: none; padding: 14px; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
 
-        .chat-main { flex: 1; display: flex; flex-direction: column; position: relative; background: rgba(0,0,0,0.1); }
+        .app-container { display: none; height: 100vh; width: 100vw; flex-direction: row; }
 
-        @media (max-width: 800px) {
-            .sidebar { position: absolute; width: 100%; height: 100%; }
-            .chat-main { position: absolute; width: 100%; height: 100%; left: 100%; transition: 0.4s; z-index: 10; background: #051937; }
-            .chat-main.active { left: 0; }
-        }
+        .sidebar { width: 350px; background: rgba(0, 0, 0, 0.4); border-left: 1px solid var(--glass-border); display: flex; flex-direction: column; }
 
-        .contact-item {
-            padding: 15px 20px; border-bottom: 1px solid rgba(255,255,255,0.05);
-            display: flex; align-items: center; gap: 15px; cursor: pointer; transition: 0.2s;
-        }
-        .contact-item:hover { background: rgba(255,255,255,0.1); }
-        .avatar {
-            width: 50px; height: 50px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #3a1c71);
-            display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px;
-        }
+        .side-header { padding: 20px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
 
-        .msg-area {
-            flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
-            padding-bottom: 90px;
-        }
+        .contact-item { padding: 15px; margin: 8px 12px; border-radius: 15px; background: var(--glass); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; position: relative; }
 
-        .bubble { padding: 12px 18px; border-radius: 20px; max-width: 75%; font-size: 15px; backdrop-filter: blur(5px); }
-        .sent { align-self: flex-start; background: rgba(0, 210, 255, 0.25); border: 1px solid var(--accent); }
-        .received { align-self: flex-end; background: rgba(255, 255, 255, 0.1); }
+        .contact-item.unread { background: rgba(46, 204, 113, 0.15); border: 1px solid var(--online); box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); }
 
-        .input-bar {
-            position: absolute; bottom: 0; width: 100%; padding: 15px; box-sizing: border-box;
-            background: rgba(0,0,0,0.7); display: flex; gap: 10px; backdrop-filter: blur(15px);
-        }
-        .input-bar input {
-            flex: 1; padding: 12px 20px; border-radius: 30px; border: 1px solid var(--glass);
-            background: rgba(255,255,255,0.1); color: white; outline: none;
-        }
-        .input-bar button { width: 45px; height: 45px; border-radius: 50%; border: none; background: var(--accent); color: white; cursor: pointer; }
+        
 
-        #backBtn { display: none; margin-left: 15px; color: var(--accent); font-size: 22px; cursor: pointer; }
-        @media (max-width: 800px) { #backBtn { display: block; } }
+        .avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); color: black; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; flex-shrink: 0; position: relative;}
+
+        .status-dot { position: absolute; bottom: 2px; right: 2px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #000; background: #888; }
+
+        .status-dot.online { background: var(--online); }
+
+        .chat-main { flex: 1; display: flex; flex-direction: column; }
+
+        .chat-header { padding: 15px 25px; background: rgba(0,0,0,0.5); border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+
+        
+
+        .msg-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+
+        .bubble { padding: 10px 15px; border-radius: 18px; max-width: 70%; position: relative; line-height: 1.4; }
+
+        .sent { align-self: flex-end; background: var(--accent); color: black; border-bottom-right-radius: 2px; }
+
+        .received { align-self: flex-start; background: var(--glass); border: 1px solid var(--glass-border); border-bottom-left-radius: 2px; }
+
+        /* واجهة المكالمة الحقيقية */
+
+        #callOverlay { position: fixed; inset: 0; z-index: 11000; background: #000; display: none; flex-direction: column; align-items: center; justify-content: center; }
+
+        .video-box { width: 100%; height: 100%; position: relative; }
+
+        #remoteVideo { width: 100%; height: 100%; object-fit: cover; }
+
+        #localVideo { width: 120px; height: 160px; position: absolute; bottom: 100px; right: 20px; border-radius: 15px; border: 2px solid var(--accent); background: #222; }
+
+        .call-controls { position: absolute; bottom: 30px; display: flex; gap: 20px; }
+
+        .end-call-btn { background: #ff4757; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 25px; }
+
+        .input-bar { padding: 20px; background: rgba(0,0,0,0.8); display: flex; gap: 12px; }
+
+        .input-bar input { flex: 1; padding: 14px; border-radius: 15px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; outline: none; }
+
+        @media (max-width: 768px) { .sidebar { width: 100%; } .chat-main { position: fixed; inset: 0; transform: translateX(100%); transition: 0.3s ease; z-index: 100; background: var(--uranus-blue); } .chat-main.active { transform: translateX(0); } }
+
     </style>
+
 </head>
+
 <body>
 
 <div class="stars-bg"></div>
 
-<div id="loginSection" class="auth-overlay">
-    <div class="auth-card">
-        <h1>🪐 URANUS</h1>
-        <input type="email" id="logEmail" placeholder="البريد الإلكتروني">
-        <input type="password" id="logPass" placeholder="كلمة المرور">
-        <button onclick="handleLogin()">دخول للمجرة</button>
-        <p onclick="showReg(true)" style="cursor:pointer; font-size: 12px; margin-top: 15px; opacity: 0.7;">إنشاء كوكب جديد</p>
+<div id="callOverlay">
+
+    <div class="video-box">
+
+        <video id="remoteVideo" autoplay playsinline></video>
+
+        <video id="localVideo" autoplay playsinline muted></video>
+
     </div>
+
+    <div class="call-controls">
+
+        <div class="end-call-btn" onclick="endCall()"><i class="fas fa-phone-slash"></i></div>
+
+    </div>
+
 </div>
 
-<div id="regSection" class="auth-overlay" style="display:none;">
-    <div class="auth-card">
-        <h1>انضم إلينا</h1>
-        <input type="text" id="regName" placeholder="الاسم المستعار">
-        <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
-        <input type="password" id="regPass" placeholder="كلمة المرور">
-        <button onclick="handleRegister()">تفعيل الحساب</button>
-        <p onclick="showReg(false)" style="cursor:pointer; font-size: 12px; margin-top: 15px;">لديك حساب؟</p>
+<div id="authModal" class="modal-overlay" style="display: flex;">
+
+    <div class="modal-card">
+
+        <h2 id="authTitle" style="color: var(--accent);">🪐 أورانوس</h2>
+
+        <div id="loginForm">
+
+            <input type="email" id="email" placeholder="البريد الإلكتروني" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
+
+            <input type="password" id="pass" placeholder="كلمة المرور" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
+
+            <button class="btn-main" onclick="handleAuth('login')">دخول</button>
+
+            <p onclick="toggleAuth(true)" style="cursor:pointer; font-size:13px; margin-top:20px; color:var(--accent);">+ كوكب جديد</p>
+
+        </div>
+
+        <div id="regForm" style="display:none;">
+
+            <input type="text" id="username" placeholder="Username (English Only)" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
+
+            <input type="email" id="remail" placeholder="البريد الإلكتروني" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
+
+            <input type="password" id="rpass" placeholder="كلمة المرور" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
+
+            <button class="btn-main" onclick="handleAuth('reg')">إطلاق</button>
+
+            <p onclick="toggleAuth(false)" style="cursor:pointer; font-size:13px; margin-top:20px;">لديك حساب؟</p>
+
+        </div>
+
     </div>
+
+</div>
+
+<div id="statusModal" class="modal-overlay">
+
+    <div class="modal-card"><h2 id="statusTitle"></h2><p id="statusMsg"></p><button class="btn-main" onclick="closeStatus()">فهمت</button></div>
+
 </div>
 
 <div id="app" class="app-container">
+
     <div class="sidebar">
-        <div style="padding: 20px; border-bottom: 1px solid var(--glass);">
-            <h3 id="myNameDisplay" style="color: var(--accent); margin:0;">...</h3>
-            <div style="display:flex; margin-top:10px; gap:5px;">
-                <input type="text" id="searchInp" placeholder="بحث بالاسم..." style="flex:1; padding:8px; border-radius:8px; border:none; background:rgba(255,255,255,0.05); color:white;">
-                <button onclick="handleSearch()" style="background:var(--accent); border:none; border-radius:8px; padding:0 10px;"><i class="fas fa-search"></i></button>
-            </div>
+
+        <div class="side-header">
+
+            <b id="displayMyName">User</b>
+
+            <i class="fas fa-power-off" onclick="logout()" style="color:#ff4757; cursor:pointer;"></i>
+
         </div>
-        <div id="contactsList" style="flex:1; overflow-y:auto;">
-            <p style="text-align:center; opacity:0.5; margin-top:20px;">لا توجد محادثات نشطة</p>
+
+        <div style="padding: 15px;">
+
+            <input type="text" id="searchInput" placeholder="ابحث..." style="width:100%; padding:12px; border-radius:12px; border:none; background:var(--glass); color:white; box-sizing:border-box;">
+
+            <button onclick="searchUser()" style="width:100%; margin-top:8px; background:var(--accent); border:none; border-radius:12px; padding:10px; cursor:pointer; font-weight:bold;">إضافة</button>
+
         </div>
+
+        <div id="contactsList" style="flex:1; overflow-y:auto;"></div>
+
     </div>
-    
+
     <div class="chat-main" id="chatScreen">
-        <div style="padding: 15px; background: rgba(0,0,0,0.4); display:flex; align-items:center;">
-            <i class="fas fa-arrow-right" id="backBtn" onclick="backToContacts()"></i>
-            <b id="chatHeader" style="flex:1;">أورانوس</b>
+
+        <div class="chat-header">
+
+            <div style="display:flex; align-items:center; gap:10px;">
+
+                <i class="fas fa-chevron-right" onclick="hideChat()" style="cursor:pointer; color:var(--accent);"></i>
+
+                <div><b id="chatHeaderTitle">المحادثة</b><br><small id="chatHeaderStatus"></small></div>
+
+            </div>
+
+            <div style="display:flex; gap:20px; color:var(--accent); font-size:18px;">
+
+                <i class="fas fa-phone" style="cursor:pointer;" onclick="makeCall(false)"></i>
+
+                <i class="fas fa-video" style="cursor:pointer;" onclick="makeCall(true)"></i>
+
+            </div>
+
         </div>
+
         <div id="chatMsgs" class="msg-area"></div>
+
         <div class="input-bar">
-            <input type="text" id="msgInp" placeholder="ارسل رسالة عبر النجوم...">
-            <button onclick="handleSend()"><i class="fas fa-paper-plane"></i></button>
+
+            <input type="text" id="msgInp" placeholder="اكتب رسالة...">
+
+            <button onclick="sendMsg()" style="background:var(--accent); border:none; width:45px; height:45px; border-radius:50%; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
+
         </div>
+
     </div>
+
 </div>
 
 <script type="module">
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDoc, onSnapshot, collection, addDoc, query, orderBy, where, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, updateDoc, arrayUnion, limit } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
     const firebaseConfig = {
+
         apiKey: "AIzaSyAt-dpagbMX2z0lz2gcdkXivdm5Edur7eQ",
+
         authDomain: "chat-6454a.firebaseapp.com",
+
         projectId: "chat-6454a",
+
         storageBucket: "chat-6454a.firebasestorage.app",
+
         messagingSenderId: "731266755245",
+
         appId: "1:731266755245:web:dddcf1f8d3710af451b424"
+
     };
 
     const fb = initializeApp(firebaseConfig);
+
     const db = getFirestore(fb);
+
     const auth = getAuth(fb);
 
-    let myUID, myName, toUID, toName;
+    let currentUID, myUserHandle, activeChatUID, unsubscribeChat = null;
+
+    let peer, localStream, currentCall;
+
+    // --- نظام المكالمات الجديد ---
+
+    function initPeer(userId) {
+
+        peer = new Peer(userId); // ربط الـ Peer بالـ UID الخاص بالمستخدم
+
+        
+
+        peer.on('call', (incomingCall) => {
+
+            if(confirm("مكالمة واردة.. هل تريد الرد؟")) {
+
+                navigator.mediaDevices.getUserMedia({video: true, audio: true}).then((stream) => {
+
+                    localStream = stream;
+
+                    document.getElementById('localVideo').srcObject = stream;
+
+                    incomingCall.answer(stream);
+
+                    setupCall(incomingCall);
+
+                });
+
+            }
+
+        });
+
+    }
+
+    window.makeCall = (video) => {
+
+        if(!activeChatUID) return;
+
+        navigator.mediaDevices.getUserMedia({video: video, audio: true}).then((stream) => {
+
+            localStream = stream;
+
+            document.getElementById('localVideo').srcObject = stream;
+
+            const call = peer.call(activeChatUID, stream);
+
+            setupCall(call);
+
+        }).catch(err => alert("يرجى تفعيل الكاميرا والميكروفون"));
+
+    };
+
+    function setupCall(call) {
+
+        currentCall = call;
+
+        document.getElementById('callOverlay').style.display = 'flex';
+
+        call.on('stream', (remoteStream) => {
+
+            document.getElementById('remoteVideo').srcObject = remoteStream;
+
+        });
+
+        call.on('close', endCall);
+
+    }
+
+    window.endCall = () => {
+
+        if(currentCall) currentCall.close();
+
+        if(localStream) localStream.getTracks().forEach(t => t.stop());
+
+        document.getElementById('callOverlay').style.display = 'none';
+
+    };
+
+    // --- نظام الدردشة القديم (مع التعديلات) ---
+
+    window.showStatus = (title, msg, isSuccess = false) => {
+
+        const t = document.getElementById('statusTitle');
+
+        t.innerText = title; t.style.color = isSuccess ? '#2ecc71' : '#ff4757';
+
+        document.getElementById('statusMsg').innerText = msg;
+
+        document.getElementById('statusModal').style.display = 'flex';
+
+    };
+
+    window.closeStatus = () => document.getElementById('statusModal').style.display = 'none';
+
+    window.toggleAuth = (v) => {
+
+        document.getElementById('loginForm').style.display = v ? 'none' : 'block';
+
+        document.getElementById('regForm').style.display = v ? 'block' : 'none';
+
+    };
+
+    window.handleAuth = async (type) => {
+
+        try {
+
+            await setPersistence(auth, browserLocalPersistence);
+
+            if(type === 'reg') {
+
+                const u = document.getElementById('username').value.trim().toLowerCase();
+
+                const check = await getDoc(doc(db, "users", u));
+
+                if(check.exists()) return showStatus("محجوز", "الاسم مستخدم مسبقاً.");
+
+                const res = await createUserWithEmailAndPassword(auth, remail.value, rpass.value);
+
+                await setDoc(doc(db, "users", u), { uid: res.user.uid, name: u });
+
+                await setDoc(doc(db, "uids", res.user.uid), { name: u, status: "online", lastSeen: serverTimestamp(), conversations: [] });
+
+                showStatus("تم", "تم إنشاء الحساب بنجاح!", true);
+
+            } else { await signInWithEmailAndPassword(auth, email.value, pass.value); }
+
+        } catch (e) { showStatus("فشل", e.message); }
+
+    };
 
     onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            myUID = user.uid;
-            const snap = await getDoc(doc(db, "uids", myUID));
-            if (snap.exists()) {
-                myName = snap.data().username;
-                document.getElementById('myNameDisplay').innerText = myName;
-                document.getElementById('loginSection').style.display = 'none';
+
+        if(user) {
+
+            currentUID = user.uid;
+
+            const d = await getDoc(doc(db, "uids", currentUID));
+
+            if(d.exists()) {
+
+                myUserHandle = d.data().name;
+
+                document.getElementById('displayMyName').innerText = "@" + myUserHandle;
+
+                document.getElementById('authModal').style.display = 'none';
+
                 document.getElementById('app').style.display = 'flex';
-                listenToRecent();
+
+                initPeer(currentUID); // تشغيل نظام المكالمات
+
+                await updateDoc(doc(db, "uids", currentUID), { status: "online", lastSeen: serverTimestamp() });
+
+                loadConversations();
+
             }
+
         }
+
     });
 
-    // ميزة "المحرك" - تظهر أي شخص ببعتلك تلقائياً
-    function listenToRecent() {
-        const q = query(collection(db, "recent", myUID, "list"), orderBy("time", "desc"));
-        onSnapshot(q, (snap) => {
+    function loadConversations() {
+
+        onSnapshot(doc(db, "uids", currentUID), (snap) => {
+
             const list = document.getElementById('contactsList');
+
             list.innerHTML = "";
-            if(snap.empty) list.innerHTML = `<p style="text-align:center; opacity:0.5; margin-top:20px;">ابحث عن شخص لتبدأ المحادثة</p>`;
-            snap.forEach(d => {
-                const c = d.data();
-                const div = document.createElement('div');
-                div.className = 'contact-item';
-                div.onclick = () => openChat(d.id, c.name);
-                div.innerHTML = `<div class="avatar">${c.name[0].toUpperCase()}</div><div><b>${c.name}</b><br><small style="opacity:0.6">${c.lastMsg || ''}</small></div>`;
-                list.appendChild(div);
-            });
-        });
-    }
 
-    window.openChat = (uid, name) => {
-        toUID = uid; toName = name;
-        document.getElementById('chatHeader').innerText = toName;
-        document.getElementById('chatScreen').classList.add('active');
-        loadMessages();
-    };
+            const convos = snap.data().conversations || [];
 
-    window.backToContacts = () => document.getElementById('chatScreen').classList.remove('active');
+            convos.forEach(async (uid) => {
 
-    window.handleSend = async () => {
-        const txt = document.getElementById('msgInp').value;
-        if(!txt || !toUID) return;
-        const cid = [myUID, toUID].sort().join("_");
-        const time = Date.now();
-        
-        await addDoc(collection(db, "chats"), { txt, from: myUID, to: toUID, cid: cid, time });
-        
-        // تحديث القائمة عند الطرفين
-        await setDoc(doc(db, "recent", myUID, "list", toUID), { name: toName, lastMsg: txt, time });
-        await setDoc(doc(db, "recent", toUID, "list", myUID), { name: myName, lastMsg: txt, time });
-        
-        document.getElementById('msgInp').value = "";
-    };
+                const uDoc = await getDoc(doc(db, "uids", uid));
 
-    function loadMessages() {
-        const cid = [myUID, toUID].sort().join("_");
-        onSnapshot(query(collection(db, "chats"), orderBy("time")), (snap) => {
-            const area = document.getElementById('chatMsgs');
-            area.innerHTML = "";
-            snap.forEach(d => {
-                const m = d.data();
-                if(m.cid === cid) {
+                const chatID = [currentUID, uid].sort().join("_");
+
+                const lastMsgQ = query(collection(db, "chats", chatID, "messages"), orderBy("time", "desc"), limit(1));
+
+                onSnapshot(lastMsgQ, (mSnap) => {
+
+                    const lastMsg = mSnap.docs[0]?.data();
+
+                    const isUnread = lastMsg && lastMsg.sender !== currentUID && !lastMsg.read && activeChatUID !== uid;
+
+                    const existing = document.getElementById('convo-' + uid);
+
+                    if(existing) existing.remove();
+
+                    const c = uDoc.data();
+
                     const div = document.createElement('div');
-                    div.className = `bubble ${m.from === myUID ? 'sent' : 'received'}`;
-                    div.innerText = m.txt;
-                    area.appendChild(div);
-                }
+
+                    div.id = 'convo-' + uid;
+
+                    div.className = 'contact-item ' + (isUnread ? 'unread' : '');
+
+                    div.innerHTML = `<div class="avatar">${c.name[0].toUpperCase()}<div class="status-dot ${c.status==='online'?'online':''}"></div></div>
+
+                                     <div class="contact-info"><b>${c.name}</b><br><span class="last-msg-preview">${lastMsg ? lastMsg.text : '...'}</span></div>`;
+
+                    div.onclick = () => openChat(uid, c.name);
+
+                    list.prepend(div);
+
+                });
+
             });
-            area.scrollTop = area.scrollHeight;
+
         });
+
     }
 
-    window.handleLogin = () => signInWithEmailAndPassword(auth, logEmail.value, logPass.value);
-    window.handleRegister = async () => {
-        const n = regName.value.trim();
-        const res = await createUserWithEmailAndPassword(auth, regEmail.value, regPass.value);
-        await setDoc(doc(db, "users", n.toLowerCase()), { uid: res.user.uid });
-        await setDoc(doc(db, "uids", res.user.uid), { username: n });
-        location.reload();
+    window.openChat = async (uid, name) => {
+
+        activeChatUID = uid;
+
+        document.getElementById('chatHeaderTitle').innerText = "@" + name;
+
+        document.getElementById('chatScreen').classList.add('active');
+
+        onSnapshot(doc(db, "uids", uid), (d) => {
+
+            const data = d.data();
+
+            const time = data.lastSeen ? new Date(data.lastSeen.seconds * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : "";
+
+            document.getElementById('chatHeaderStatus').innerText = data.status === 'online' ? "متصل الآن" : "آخر ظهور: " + time;
+
+        });
+
+        if(unsubscribeChat) unsubscribeChat();
+
+        const chatID = [currentUID, uid].sort().join("_");
+
+        const q = query(collection(db, "chats", chatID, "messages"), orderBy("time", "asc"));
+
+        unsubscribeChat = onSnapshot(q, (snap) => {
+
+            const area = document.getElementById('chatMsgs');
+
+            area.innerHTML = "";
+
+            snap.forEach(async dSnap => {
+
+                const m = dSnap.data();
+
+                if(m.sender !== currentUID && !m.read) await updateDoc(doc(db, "chats", chatID, "messages", dSnap.id), { read: true });
+
+                const time = m.time ? new Date(m.time.seconds * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : "";
+
+                let icon = m.sender === currentUID ? (m.read ? '<i class="fas fa-check-double text-success"></i>' : '<i class="fas fa-check"></i>') : '';
+
+                area.innerHTML += `<div class="bubble ${m.sender === currentUID ? 'sent' : 'received'}">${m.text}<div style="font-size:9px; opacity:0.6; text-align:left;">${time} ${icon}</div></div>`;
+
+            });
+
+            area.scrollTop = area.scrollHeight;
+
+        });
+
+        await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(uid) });
+
     };
-    window.handleSearch = async () => {
-        const s = searchInp.value.trim().toLowerCase();
+
+    window.sendMsg = async () => {
+
+        const t = document.getElementById('msgInp').value;
+
+        if(!t || !activeChatUID) return;
+
+        const chatID = [currentUID, activeChatUID].sort().join("_");
+
+        document.getElementById('msgInp').value = "";
+
+        await addDoc(collection(db, "chats", chatID, "messages"), { text: t, sender: currentUID, time: serverTimestamp(), read: false });
+
+        await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
+
+    };
+
+    window.searchUser = async () => {
+
+        const s = document.getElementById('searchInput').value.toLowerCase().trim();
+
         const d = await getDoc(doc(db, "users", s));
-        if(d.exists()) openChat(d.data().uid, s); else alert("الشخص غير موجود");
+
+        if(d.exists()) openChat(d.data().uid, d.data().name);
+
+        else showStatus("خطأ", "المستخدم غير موجود.");
+
     };
-    window.showReg = (v) => {
-        document.getElementById('loginSection').style.display = v ? 'none' : 'flex';
-        document.getElementById('regSection').style.display = v ? 'flex' : 'none';
-    };
+
+    window.hideChat = () => { activeChatUID = null; document.getElementById('chatScreen').classList.remove('active'); };
+
 </script>
+
 </body>
+
 </html>
     
   </body>
