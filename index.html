@@ -3,207 +3,480 @@
 
   <head>
     <meta charset="UTF-8">
-    <title>Chat uranus</title>
+    <title>Uranus, I hope we can be friends! 😭</title>
     
 
   </head>
     
   <body>
   <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Uranus Ultra Pro - Ultimate</title>
+
+    <title>Uranus Pro - Pro Version</title>
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
+
         :root { --uranus-blue: #051937; --accent: #00d2ff; --online: #2ecc71; --glass: rgba(255, 255, 255, 0.08); --glass-border: rgba(255, 255, 255, 0.15); }
+
         body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle at center, #102a4d 0%, #000 100%); color: white; overflow: hidden; }
+
         .stars-bg { position: fixed; inset: 0; background: url('https://www.transparenttextures.com/patterns/stardust.png'); z-index: -1; opacity: 0.4; }
+
         
-        /* Modal Style */
+
+        /* Auth Modal */
+
         .modal-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.95); display: none; align-items: center; justify-content: center; }
-        .modal-card { background: rgba(10, 30, 60, 0.95); border: 1px solid var(--glass-border); border-radius: 25px; padding: 35px; width: 85%; max-width: 380px; text-align: center; }
-        .btn-main { background: linear-gradient(45deg, var(--accent), #0072ff); border: none; padding: 14px; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-top: 15px; }
+
+        .modal-card { background: rgba(10, 30, 60, 0.95); border: 1px solid var(--glass-border); border-radius: 25px; padding: 30px; width: 85%; max-width: 380px; text-align: center; }
+
+        .modal-card input { width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box; outline: none; }
+
+        .btn-main { background: linear-gradient(45deg, var(--accent), #0072ff); border: none; padding: 14px; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
 
         /* Sidebar & Contacts */
+
         .app-container { display: none; height: 100vh; width: 100vw; flex-direction: row; }
+
         .sidebar { width: 350px; background: rgba(0, 0, 0, 0.5); border-left: 1px solid var(--glass-border); display: flex; flex-direction: column; }
+
         .side-header { padding: 20px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+
         
-        .contact-item { padding: 15px; margin: 8px 12px; border-radius: 18px; background: var(--glass); display: flex; align-items: center; gap: 15px; cursor: pointer; position: relative; border: 1px solid transparent; transition: 0.3s; }
-        .contact-item:hover { background: rgba(255,255,255,0.12); }
-        .unread-msg { border-color: var(--online); box-shadow: 0 0 10px rgba(46, 204, 113, 0.2); }
-        
+
+        .contact-item { padding: 15px; margin: 8px 12px; border-radius: 18px; background: var(--glass); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; position: relative; }
+
+        .contact-item:hover { background: rgba(255, 255, 255, 0.12); }
+
+        .unread-badge { background: var(--online); color: #000; border-radius: 50%; min-width: 20px; height: 20px; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-right: auto; }
+
         .avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(45deg, var(--accent), #0072ff); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; flex-shrink: 0; }
-        .contact-info { flex: 1; overflow: hidden; }
-        .contact-name { font-weight: bold; font-size: 16px; color: #fff; display: block; }
-        .last-msg { font-size: 12px; color: rgba(255,255,255,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
-        .badge { background: var(--online); color: #000; border-radius: 50%; min-width: 20px; height: 20px; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; position: absolute; left: 15px; top: 15px; }
 
-        /* Chat Area */
-        .chat-main { flex: 1; display: flex; flex-direction: column; }
-        .chat-header { padding: 15px 25px; background: rgba(0,0,0,0.6); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 15px; }
-        .msg-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
-        .bubble { padding: 12px 18px; border-radius: 20px; max-width: 70%; position: relative; font-size: 15px; line-height: 1.4; }
-        .sent { align-self: flex-end; background: var(--accent); color: black; border-bottom-right-radius: 4px; }
-        .received { align-self: flex-start; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border); border-bottom-left-radius: 4px; }
-        .msg-time { font-size: 10px; opacity: 0.5; margin-top: 5px; display: block; text-align: left; }
-        .sent .msg-time { text-align: right; color: rgba(0,0,0,0.6); }
+        .contact-info { flex: 1; overflow: hidden; text-align: right; }
 
-        /* Input Bar */
-        .input-bar { padding: 15px 20px; background: rgba(0,0,0,0.8); display: flex; gap: 12px; align-items: center; }
-        .input-bar input { flex: 1; padding: 14px 22px; border-radius: 30px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; outline: none; }
-        .send-btn { background: var(--accent); border: none; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; color: black; font-size: 18px; }
+        .contact-name { font-weight: bold; font-size: 15px; display: block; margin-bottom: 2px; }
 
-        /* Offline Alert */
-        #offline-notice { position: fixed; top: 0; width: 100%; background: #ff4757; color: white; text-align: center; padding: 5px; font-size: 12px; display: none; z-index: 10001; }
+        .last-msg { font-size: 12px; color: rgba(255,255,255,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* Chat Window */
+
+        .chat-main { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; }
+
+        .chat-header { padding: 12px 20px; background: rgba(0,0,0,0.6); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 15px; }
+
+        .online-label { font-size: 11px; color: var(--online); }
+
+        .offline-label { font-size: 11px; color: rgba(255,255,255,0.5); }
+
+        .msg-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+
+        .bubble { padding: 10px 14px; border-radius: 18px; max-width: 75%; font-size: 15px; position: relative; word-wrap: break-word; }
+
+        .sent { align-self: flex-end; background: var(--accent); color: black; border-bottom-right-radius: 4px; text-align: right; }
+
+        .received { align-self: flex-start; background: rgba(255,255,255,0.1); border-bottom-left-radius: 4px; text-align: right; }
+
+        
+
+        .status-box { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10px; margin-top: 4px; opacity: 0.8; }
+
+        
+
+        .input-bar { padding: 15px; background: rgba(0,0,0,0.8); display: flex; gap: 10px; }
+
+        .input-bar input { flex: 1; padding: 12px 20px; border-radius: 25px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; outline: none; font-size: 16px; }
+
+        .send-btn { background: var(--accent); border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; color: black; display: flex; align-items: center; justify-content: center; }
 
         @media (max-width: 768px) { .sidebar { width: 100%; } .chat-main { position: fixed; inset: 0; transform: translateX(100%); transition: 0.3s; z-index: 100; background: #051937; } .chat-main.active { transform: translateX(0); } }
+
     </style>
+
 </head>
+
 <body>
 
-<div id="offline-notice"><i class="fas fa-wifi-slash"></i> عذراً، أنت غير متصل بالإنترنت حالياً.</div>
 <div class="stars-bg"></div>
 
-<div id="authModal" class="modal-overlay" style="display: flex;">
+<div id="authModal" class="modal-overlay">
+
     <div class="modal-card">
-        <h2 style="color: var(--accent);"><i class="fas fa-rocket"></i> أورانوس برو</h2>
+
+        <h2 style="color: var(--accent);">أورانوس برو</h2>
+
         <div id="loginForm">
-            <input type="email" id="email" placeholder="البريد الإلكتروني" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
-            <input type="password" id="pass" placeholder="كلمة المرور" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
-            <button class="btn-main" onclick="handleAuth('login')">دخول الكوكب</button>
-            <p onclick="toggleAuth(true)" style="cursor:pointer; font-size:13px; margin-top:20px; color:var(--accent);">إنشاء حساب فضائي جديد</p>
+
+            <input type="email" id="email" placeholder="البريد الإلكتروني">
+
+            <input type="password" id="pass" placeholder="كلمة المرور">
+
+            <button class="btn-main" onclick="handleAuth('login')">دخول</button>
+
+            <p onclick="toggleAuth(true)" style="cursor:pointer; color:var(--accent); font-size:13px; margin-top:15px;">إنشاء حساب جديد</p>
+
         </div>
+
         <div id="regForm" style="display:none;">
-            <input type="text" id="username" placeholder="اسم المستخدم (إنجليزي)" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
-            <input type="email" id="remail" placeholder="البريد الإلكتروني" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
-            <input type="password" id="rpass" placeholder="كلمة المرور" style="width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box;">
-            <button class="btn-main" onclick="handleAuth('reg')">إقلاع</button>
-            <p onclick="toggleAuth(false)" style="cursor:pointer; font-size:13px; margin-top:20px;">لديك حساب؟ عد للقاعدة</p>
+
+            <input type="text" id="username" placeholder="اسم المستخدم">
+
+            <input type="email" id="remail" placeholder="البريد">
+
+            <input type="password" id="rpass" placeholder="كلمة المرور">
+
+            <button class="btn-main" onclick="handleAuth('reg')">تسجيل</button>
+
+            <p onclick="toggleAuth(false)" style="cursor:pointer; font-size:13px; margin-top:15px;">العودة للدخول</p>
+
         </div>
+
     </div>
+
 </div>
 
 <div id="app" class="app-container">
+
     <div class="sidebar">
+
         <div class="side-header">
+
             <b id="displayMyName">...</b>
+
             <i class="fas fa-sign-out-alt" onclick="logout()" style="color:#ff4757; cursor:pointer; font-size: 20px;"></i>
+
         </div>
+
         <div style="padding: 15px;">
-            <input type="text" id="searchInput" placeholder="ابحث بالاسم..." style="width:100%; padding:12px; border-radius:12px; border:none; background:var(--glass); color:white; box-sizing:border-box; outline:none;">
-            <button onclick="searchUser()" style="width:100%; margin-top:8px; background:var(--accent); border:none; border-radius:12px; padding:10px; cursor:pointer; font-weight:bold; color:black;">ابحث عن صديق</button>
+
+            <input type="text" id="searchInput" placeholder="ابحث باسم المستخدم..." style="width:100%; padding:12px; border-radius:12px; border:none; background:var(--glass); color:white; outline:none;">
+
+            <button onclick="searchUser()" style="width:100%; margin-top:8px; background:var(--accent); border:none; border-radius:12px; padding:10px; font-weight:bold; color: black;">ابحث عن صديق</button>
+
         </div>
+
         <div id="contactsList" style="flex:1; overflow-y:auto;"></div>
+
     </div>
+
     <div class="chat-main" id="chatScreen">
+
         <div class="chat-header">
-            <i class="fas fa-chevron-right" onclick="hideChat()" style="cursor:pointer; color:var(--accent); font-size: 20px;"></i>
-            <b id="chatHeaderTitle">المحادثة</b>
+
+            <i class="fas fa-arrow-right" onclick="hideChat()" style="cursor:pointer; font-size:20px; color: var(--accent);"></i>
+
+            <div id="chatHeaderTitle" style="display:flex; flex-direction:column; margin-right: 15px;">
+
+                <b>المحادثة</b>
+
+            </div>
+
         </div>
+
         <div id="chatMsgs" class="msg-area"></div>
-        <div class="input-bar">
-            <input type="text" id="msgInp" placeholder="اكتب رسالتك..." onkeydown="if(event.key === 'Enter') sendMsg()">
-            <button class="send-btn" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
-        </div>
+
+        <form class="input-bar" id="chatForm" onsubmit="sendMsg(event)">
+
+            <input type="text" id="msgInp" placeholder="اكتب رسالتك..." autocomplete="off">
+
+            <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+
+        </form>
+
     </div>
+
 </div>
 
 <script type="module">
+
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
     import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
     const firebaseConfig = { apiKey: "AIzaSyAt-dpagbMX2z0lz2gcdkXivdm5Edur7eQ", authDomain: "chat-6454a.firebaseapp.com", projectId: "chat-6454a", storageBucket: "chat-6454a.firebasestorage.app", messagingSenderId: "731266755245", appId: "1:731266755245:web:dddcf1f8d3710af451b424" };
-    const fb = initializeApp(firebaseConfig); const db = getFirestore(fb); const auth = getAuth(fb);
-    let currentUID, myName, activeChatUID, unsubscribeChat = null;
 
-    // مراقبة الإنترنت
-    window.addEventListener('online', () => document.getElementById('offline-notice').style.display = 'none');
-    window.addEventListener('offline', () => document.getElementById('offline-notice').style.display = 'block');
+    const fb = initializeApp(firebaseConfig); const db = getFirestore(fb); const auth = getAuth(fb);
+
+    let currentUID, myName, activeChatUID, unsubscribeChat = null, unsubscribeStatus = null;
+
+    const msgArea = document.getElementById('chatMsgs');
+
+    const msgInp = document.getElementById('msgInp');
+
+    const scrollToBottom = () => { msgArea.scrollTop = msgArea.scrollHeight; };
+
+    if (window.visualViewport) { window.visualViewport.addEventListener('resize', () => { if (activeChatUID) setTimeout(scrollToBottom, 150); }); }
 
     window.toggleAuth = (v) => { document.getElementById('loginForm').style.display = v ? 'none' : 'block'; document.getElementById('regForm').style.display = v ? 'block' : 'none'; };
-    window.handleAuth = async (type) => { try { await setPersistence(auth, browserLocalPersistence); if(type === 'reg') { const u = document.getElementById('username').value.trim().toLowerCase(); const res = await createUserWithEmailAndPassword(auth, remail.value, rpass.value); await setDoc(doc(db, "users", u), { uid: res.user.uid, name: u }); await setDoc(doc(db, "uids", res.user.uid), { name: u, conversations: [] }); } else { await signInWithEmailAndPassword(auth, email.value, pass.value); } } catch (e) { alert(e.message); } };
-    window.logout = () => { signOut(auth).then(() => location.reload()); };
+
+    
+
+    window.onbeforeunload = () => { if(currentUID) updateDoc(doc(db, "uids", currentUID), { status: "offline", lastSeen: serverTimestamp() }); };
+
+    window.handleAuth = async (type) => { 
+
+        try { 
+
+            await setPersistence(auth, browserLocalPersistence); 
+
+            if(type === 'reg') { 
+
+                const u = document.getElementById('username').value.trim().toLowerCase(); 
+
+                const res = await createUserWithEmailAndPassword(auth, remail.value, rpass.value); 
+
+                await setDoc(doc(db, "users", u), { uid: res.user.uid, name: u }); 
+
+                await setDoc(doc(db, "uids", res.user.uid), { name: u, conversations: [], status: "online", lastSeen: serverTimestamp() }); 
+
+            } else { await signInWithEmailAndPassword(auth, email.value, pass.value); }
+
+            location.reload(); 
+
+        } catch (e) { alert(e.message); } 
+
+    };
+
+    window.logout = () => {
+
+        updateDoc(doc(db, "uids", currentUID), { status: "offline", lastSeen: serverTimestamp() })
+
+        .then(() => signOut(auth).then(() => location.reload()));
+
+    };
 
     onAuthStateChanged(auth, async (user) => {
+
         if(user) {
+
             currentUID = user.uid;
+
             const d = await getDoc(doc(db, "uids", currentUID));
+
             if(d.exists()) {
+
                 myName = d.data().name; document.getElementById('displayMyName').innerText = "@" + myName;
+
                 document.getElementById('authModal').style.display = 'none'; document.getElementById('app').style.display = 'flex';
+
+                updateDoc(doc(db, "uids", currentUID), { status: "online" });
+
                 listenToConversations();
+
             }
-        } else { document.getElementById('authModal').style.display = 'flex'; document.getElementById('app').style.display = 'none'; }
+
+        } else { document.getElementById('authModal').style.display = 'flex'; }
+
     });
 
     function listenToConversations() {
+
         onSnapshot(doc(db, "uids", currentUID), (snap) => {
+
             const convos = snap.data()?.conversations || [];
+
+            // مسح القائمة الحالية لتجنب ظهور "بقايا" أو مستطيلات فارغة
+
+            document.getElementById('contactsList').innerHTML = ""; 
+
             convos.forEach(async (uid) => {
-                const uDoc = await getDoc(doc(db, "uids", uid));
-                const name = uDoc.exists() ? uDoc.data().name : "مستخدم";
+
+                if (uid === currentUID) return; // تصفية اسم المستخدم الحالي
+
                 const chatID = [currentUID, uid].sort().join("_");
-                onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "desc")), (mSnap) => {
-                    let unread = 0; mSnap.forEach(mDoc => { if(mDoc.data().sender !== currentUID && !mDoc.data().read) unread++; });
-                    updateContactUI(uid, name, mSnap.empty ? "ابدأ المحادثة" : mSnap.docs[0].data().text, unread);
+
+                onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "desc")), async (mSnap) => {
+
+                    const uDoc = await getDoc(doc(db, "uids", uid));
+
+                    if (uDoc.exists()) {
+
+                        const userData = uDoc.data();
+
+                        let unreadCount = 0; 
+
+                        mSnap.forEach(mDoc => { if(mDoc.data().sender !== currentUID && !mDoc.data().read) unreadCount++; });
+
+                        
+
+                        // التحقق من وجود اسم قبل العرض لمنع الفراغ
+
+                        if (userData.name) {
+
+                            updateContactUI(uid, userData.name, mSnap.empty ? "ابدأ دردشة" : mSnap.docs[0].data().text, unreadCount);
+
+                        }
+
+                    }
+
                 });
+
             });
+
         });
+
     }
 
     function updateContactUI(uid, name, msg, unread) {
+
+        let list = document.getElementById('contactsList');
+
         let el = document.getElementById('convo-' + uid);
+
         if(!el) {
+
             el = document.createElement('div'); el.id = 'convo-' + uid; el.className = 'contact-item';
-            el.onclick = () => openChat(uid, name); document.getElementById('contactsList').prepend(el);
+
+            el.onclick = () => openChat(uid, name); 
+
+            list.prepend(el);
+
         }
-        el.className = `contact-item ${unread > 0 ? 'unread-msg' : ''}`;
-        el.innerHTML = `<div class="avatar">${name[0].toUpperCase()}</div><div class="contact-info"><span class="contact-name">@${name}</span><span class="last-msg">${msg}</span></div>${unread > 0 ? `<div class="badge">${unread}</div>` : ''}`;
+
+        el.innerHTML = `
+
+            <div class="avatar">${name[0].toUpperCase()}</div>
+
+            <div class="contact-info" style="margin-right: 12px;">
+
+                <b class="contact-name">@${name}</b>
+
+                <div class="last-msg">${msg}</div>
+
+            </div>
+
+            ${unread > 0 ? `<div class="unread-badge">${unread}</div>` : ''}
+
+        `;
+
     }
 
     window.openChat = async (uid, name) => {
-        activeChatUID = uid; document.getElementById('chatScreen').classList.add('active'); document.getElementById('chatHeaderTitle').innerText = "@" + name;
-        document.getElementById('chatMsgs').innerHTML = ""; if(unsubscribeChat) unsubscribeChat();
-        const chatID = [currentUID, uid].sort().join("_");
-        unsubscribeChat = onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "asc")), (snap) => {
-            const area = document.getElementById('chatMsgs');
-            snap.docChanges().forEach(async (change) => {
-                if (change.type === "added") {
-                    const m = change.doc.data();
-                    if(m.sender !== currentUID && !m.read) await updateDoc(doc(db, "chats", chatID, "messages", change.doc.id), { read: true });
-                    const time = m.time ? new Date(m.time.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : "...";
-                    const div = document.createElement('div'); div.className = `bubble ${m.sender === currentUID ? 'sent' : 'received'}`;
-                    div.innerHTML = `${m.text} <span class="msg-time">${time}</span>`;
-                    area.appendChild(div); area.scrollTop = area.scrollHeight;
-                }
-            });
+
+        activeChatUID = uid; document.getElementById('chatScreen').classList.add('active'); 
+
+        msgArea.innerHTML = ""; 
+
+        if(unsubscribeChat) unsubscribeChat();
+
+        if(unsubscribeStatus) unsubscribeStatus();
+
+        unsubscribeStatus = onSnapshot(doc(db, "uids", uid), (snap) => {
+
+            const data = snap.data();
+
+            let st = data.status === "online" ? "متصل الآن" : "آخر ظهور " + (data.lastSeen ? new Date(data.lastSeen.seconds * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : "");
+
+            document.getElementById('chatHeaderTitle').innerHTML = `<b>@${name}</b><span class="${data.status==='online'?'online-label':'offline-label'}">${st}</span>`;
+
         });
+
+        const chatID = [currentUID, uid].sort().join("_");
+
+        unsubscribeChat = onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "asc")), (snap) => {
+
+            snap.docChanges().forEach(async (change) => {
+
+                const m = change.doc.data();
+
+                if (change.type === "added") {
+
+                    if (document.getElementById('msg-' + change.doc.id)) return;
+
+                    if(m.sender !== currentUID && !m.read) await updateDoc(doc(db, "chats", chatID, "messages", change.doc.id), { read: true });
+
+                    const div = document.createElement('div');
+
+                    div.id = 'msg-' + change.doc.id;
+
+                    div.className = `bubble ${m.sender === currentUID ? 'sent' : 'received'}`;
+
+                    renderMsg(div, m);
+
+                    msgArea.appendChild(div);
+
+                    scrollToBottom();
+
+                } else if (change.type === "modified") {
+
+                    const div = document.getElementById('msg-' + change.doc.id);
+
+                    if (div) renderMsg(div, m);
+
+                }
+
+            });
+
+        });
+
     };
 
-    window.sendMsg = async () => {
-        const inp = document.getElementById('msgInp'); const val = inp.value.trim();
-        if(!val || !activeChatUID) return;
-        inp.value = ""; const chatID = [currentUID, activeChatUID].sort().join("_");
-        try {
-            await addDoc(collection(db, "chats", chatID, "messages"), { text: val, sender: currentUID, time: serverTimestamp(), read: false });
-            await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
-            await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(activeChatUID) });
-        } catch(e) { console.error("Error sending:", e); }
+    function renderMsg(div, m) {
+
+        const time = m.time ? new Date(m.time.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : "...";
+
+        let icon = "";
+
+        if(m.sender === currentUID) {
+
+            icon = !m.time ? '<i class="fas fa-clock" style="opacity:0.3"></i>' : (m.read ? '<i class="fas fa-check-double" style="color:#2ecc71"></i>' : '<i class="fas fa-check"></i>');
+
+        }
+
+        div.innerHTML = `${m.text} <div class="status-box"><span>${time}</span>${icon}</div>`;
+
+    }
+
+    window.sendMsg = async (e) => {
+
+        if(e) e.preventDefault(); 
+
+        const val = msgInp.value.trim(); if(!val || !activeChatUID) return;
+
+        msgInp.value = "";
+
+        msgInp.focus();
+
+        const chatID = [currentUID, activeChatUID].sort().join("_");
+
+        await addDoc(collection(db, "chats", chatID, "messages"), { text: val, sender: currentUID, time: serverTimestamp(), read: false });
+
+        await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
+
+        await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(activeChatUID) });
+
     };
 
     window.searchUser = async () => {
-        const s = document.getElementById('searchInput').value.toLowerCase().trim(); if(!s) return;
+
+        const s = document.getElementById('searchInput').value.toLowerCase().trim();
+
+        if (s === myName) { alert("لا يمكنك البحث عن نفسك!"); return; }
+
         const d = await getDoc(doc(db, "users", s));
+
         if(d.exists()) { openChat(d.data().uid, d.data().name); await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(d.data().uid) }); }
-        else alert("لم نجد هذا الكائن الفضائي!");
+
+        else alert("المستخدم غير موجود!");
+
     };
-    window.hideChat = () => { activeChatUID = null; if(unsubscribeChat) unsubscribeChat(); document.getElementById('chatScreen').classList.remove('active'); };
+
+    window.hideChat = () => document.getElementById('chatScreen').classList.remove('active');
+
 </script>
+
 </body>
+
 </html>
     
   </body>
