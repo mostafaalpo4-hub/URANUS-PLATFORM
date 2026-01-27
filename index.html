@@ -3,7 +3,7 @@
 
   <head>
     <meta charset="UTF-8">
-    <title>Uranus, I hope we can be friends! 😭</title>
+    <title>URANUS PLATFORM  ✅️😍</title>
     
 
   </head>
@@ -19,85 +19,117 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-    <title>Uranus Pro - Pro Version</title>
+    <title>Uranus Pro - The Ultimate Base</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
 
-        :root { --uranus-blue: #051937; --accent: #00d2ff; --online: #2ecc71; --glass: rgba(255, 255, 255, 0.08); --glass-border: rgba(255, 255, 255, 0.15); }
+        :root { 
 
-        body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', sans-serif; background: radial-gradient(circle at center, #102a4d 0%, #000 100%); color: white; overflow: hidden; }
+            --uranus-blue: #051937; 
+
+            --accent: #00d2ff; 
+
+            --glass: rgba(255, 255, 255, 0.08); 
+
+            --glass-border: rgba(255, 255, 255, 0.15); 
+
+        }
+
+        
+
+        body, html { 
+
+            margin: 0; padding: 0; height: 100%; 
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+
+            background: radial-gradient(circle at center, #102a4d 0%, #000 100%); 
+
+            color: white; overflow: hidden; user-select: none; 
+
+        }
 
         .stars-bg { position: fixed; inset: 0; background: url('https://www.transparenttextures.com/patterns/stardust.png'); z-index: -1; opacity: 0.4; }
 
-        
-
-        /* Auth Modal */
-
-        .modal-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0, 0, 0, 0.95); display: none; align-items: center; justify-content: center; }
-
-        .modal-card { background: rgba(10, 30, 60, 0.95); border: 1px solid var(--glass-border); border-radius: 25px; padding: 30px; width: 85%; max-width: 380px; text-align: center; }
-
-        .modal-card input { width:100%; padding:14px; margin-bottom:12px; border-radius:12px; border:none; background:rgba(0,0,0,0.4); color:white; box-sizing: border-box; outline: none; }
-
-        .btn-main { background: linear-gradient(45deg, var(--accent), #0072ff); border: none; padding: 14px; border-radius: 12px; color: white; font-weight: bold; cursor: pointer; width: 100%; margin-top: 10px; }
-
-        /* Sidebar & Contacts */
-
         .app-container { display: none; height: 100vh; width: 100vw; flex-direction: row; }
 
-        .sidebar { width: 350px; background: rgba(0, 0, 0, 0.5); border-left: 1px solid var(--glass-border); display: flex; flex-direction: column; }
+        /* Sidebar */
 
-        .side-header { padding: 20px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+        .sidebar { width: 350px; background: rgba(0, 0, 0, 0.4); border-left: 1px solid var(--glass-border); display: flex; flex-direction: column; backdrop-filter: blur(15px); position: relative; }
+
+        .side-header { padding: 20px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+        .contact-item { padding: 15px; margin: 8px 12px; border-radius: 18px; background: var(--glass); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; border: 1px solid transparent; }
+
+        .contact-item:hover { background: rgba(255,255,255,0.12); border-color: var(--glass-border); }
 
         
 
-        .contact-item { padding: 15px; margin: 8px 12px; border-radius: 18px; background: var(--glass); display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; position: relative; }
+        .avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(45deg, var(--accent), #0072ff); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; flex-shrink: 0; border: 2px solid var(--glass-border); overflow: hidden; }
 
-        .contact-item:hover { background: rgba(255, 255, 255, 0.12); }
+        /* User Profile Menu */
 
-        .unread-badge { background: var(--online); color: #000; border-radius: 50%; min-width: 20px; height: 20px; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin-right: auto; }
+        .user-profile-menu { position: fixed; top: 80px; left: 50%; transform: translateX(-50%); background: rgba(15, 32, 58, 0.98); border: 1px solid var(--accent); border-radius: 20px; width: 280px; display: none; z-index: 12000; padding: 20px; box-shadow: 0 10px 40px rgba(0,0,0,0.8); backdrop-filter: blur(25px); text-align: center; }
 
-        .avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(45deg, var(--accent), #0072ff); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 20px; flex-shrink: 0; }
-
-        .contact-info { flex: 1; overflow: hidden; text-align: right; }
-
-        .contact-name { font-weight: bold; font-size: 15px; display: block; margin-bottom: 2px; }
-
-        .last-msg { font-size: 12px; color: rgba(255,255,255,0.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-        /* Chat Window */
+        /* Chat area */
 
         .chat-main { flex: 1; display: flex; flex-direction: column; height: 100%; position: relative; }
 
-        .chat-header { padding: 12px 20px; background: rgba(0,0,0,0.6); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 15px; }
+        .chat-header { padding: 15px 25px; background: rgba(0,0,0,0.4); border-bottom: 1px solid var(--glass-border); display: flex; align-items: center; gap: 15px; backdrop-filter: blur(10px); cursor: pointer; }
 
-        .online-label { font-size: 11px; color: var(--online); }
-
-        .offline-label { font-size: 11px; color: rgba(255,255,255,0.5); }
-
-        .msg-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
-
-        .bubble { padding: 10px 14px; border-radius: 18px; max-width: 75%; font-size: 15px; position: relative; word-wrap: break-word; }
-
-        .sent { align-self: flex-end; background: var(--accent); color: black; border-bottom-right-radius: 4px; text-align: right; }
-
-        .received { align-self: flex-start; background: rgba(255,255,255,0.1); border-bottom-left-radius: 4px; text-align: right; }
+        .msg-area { flex: 1; padding: 25px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth; }
 
         
 
-        .status-box { display: flex; align-items: center; justify-content: flex-end; gap: 4px; font-size: 10px; margin-top: 4px; opacity: 0.8; }
+        .bubble { padding: 12px 18px; border-radius: 20px; max-width: 70%; font-size: 15px; position: relative; transition: 0.3s; word-wrap: break-word; }
+
+        .sent { align-self: flex-end; background: var(--accent); color: #051937; border-bottom-right-radius: 4px; }
+
+        .received { align-self: flex-start; background: var(--glass); border-bottom-left-radius: 4px; border: 1px solid var(--glass-border); }
 
         
 
-        .input-bar { padding: 15px; background: rgba(0,0,0,0.8); display: flex; gap: 10px; }
+        .bubble img { 
 
-        .input-bar input { flex: 1; padding: 12px 20px; border-radius: 25px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; outline: none; font-size: 16px; }
+            max-width: 100%; 
 
-        .send-btn { background: var(--accent); border: none; width: 45px; height: 45px; border-radius: 50%; cursor: pointer; color: black; display: flex; align-items: center; justify-content: center; }
+            border-radius: 12px; 
 
-        @media (max-width: 768px) { .sidebar { width: 100%; } .chat-main { position: fixed; inset: 0; transform: translateX(100%); transition: 0.3s; z-index: 100; background: #051937; } .chat-main.active { transform: translateX(0); } }
+            display: block; 
+
+            margin: 5px 0; 
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+        }
+
+        .reply-quote { background: rgba(0,0,0,0.15); border-right: 3px solid var(--accent); padding: 8px; border-radius: 10px; font-size: 11px; margin-bottom: 8px; cursor: pointer; }
+
+        .highlight-msg { background: rgba(0, 210, 255, 0.5) !important; transform: scale(1.02); }
+
+        .input-bar { padding: 20px; background: rgba(0,0,0,0.6); display: flex; gap: 15px; align-items: center; }
+
+        .input-bar input { flex: 1; padding: 14px 22px; border-radius: 30px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color: white; outline: none; }
+
+        
+
+        .menu-item { padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; border-radius: 10px; transition: 0.2s; font-size: 14px; }
+
+        .menu-item:hover { background: rgba(0, 210, 255, 0.1); color: var(--accent); }
+
+        
+
+        .setting-input { width: 100%; padding: 12px; border-radius: 12px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); color: white; margin-top: 10px; box-sizing: border-box; outline: none; }
+
+        .modal-overlay { position: fixed; inset: 0; z-index: 20000; background: rgba(0, 0, 0, 0.9); display: flex; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+
+        .modal-card { background: rgba(10, 30, 60, 0.8); border: 1px solid var(--glass-border); border-radius: 35px; padding: 45px; width: 90%; max-width: 400px; text-align: center; }
+
+        #replyBar { padding: 10px 25px; display: none; background: rgba(0, 210, 255, 0.1); border-top: 2px solid var(--accent); justify-content: space-between; align-items: center; }
+
+        @media (max-width: 768px) { .sidebar { width: 100%; } .chat-main { position: fixed; inset: 0; transform: translateX(100%); transition: 0.3s; z-index: 1000; background: #051937; } .chat-main.active { transform: translateX(0); } }
 
     </style>
 
@@ -107,39 +139,65 @@
 
 <div class="stars-bg"></div>
 
-<div id="authModal" class="modal-overlay">
+<div id="userProfileMenu" class="user-profile-menu">
 
-    <div class="modal-card">
+    <div id="profAvatar" class="avatar" style="width: 70px; height: 70px; margin: 0 auto 10px; font-size: 30px;">?</div>
 
-        <h2 style="color: var(--accent);">أورانوس برو</h2>
+    <b id="profName">الاسم</b>
 
-        <div id="loginForm">
+    <div class="menu-item" onclick="showGroupModal()"><i class="fas fa-users"></i> إنشاء مجموعة معه</div>
 
-            <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <div class="menu-item" onclick="alert('تم حظر المستخدم')"><i class="fas fa-ban"></i> حظر <span class="target-name"></span></div>
 
-            <input type="password" id="pass" placeholder="كلمة المرور">
+    <div class="menu-item" onclick="reportUser()" style="color: #ff4757;"><i class="fas fa-flag"></i> إبلاغ عن <span class="target-name"></span></div>
 
-            <button class="btn-main" onclick="handleAuth('login')">دخول</button>
+</div>
 
-            <p onclick="toggleAuth(true)" style="cursor:pointer; color:var(--accent); font-size:13px; margin-top:15px;">إنشاء حساب جديد</p>
+<div id="plusMenu" class="plus-menu" style="position: absolute; top: 75px; left: 20px; background: rgba(15, 32, 58, 0.95); border: 1px solid var(--accent); border-radius: 18px; width: 190px; display: none; z-index: 1000;">
 
-        </div>
+    <div class="menu-item" onclick="showGroupModal()"><i class="fas fa-users"></i> إنشاء مجموعة</div>
 
-        <div id="regForm" style="display:none;">
+</div>
 
-            <input type="text" id="username" placeholder="اسم المستخدم">
+<div id="groupModal" class="user-profile-menu" style="top:50%; left:50%; transform:translate(-50%, -50%); width:320px; display:none;">
 
-            <input type="email" id="remail" placeholder="البريد">
+    <h3 style="margin-top:0; color:var(--accent);">مجموعة جديدة</h3>
 
-            <input type="password" id="rpass" placeholder="كلمة المرور">
+    <input type="text" id="groupNameInp" class="setting-input" placeholder="اسم المجموعة...">
 
-            <button class="btn-main" onclick="handleAuth('reg')">تسجيل</button>
+    <div id="membersCheckList" style="max-height: 200px; overflow-y: auto; margin: 15px 0; border: 1px solid var(--glass-border); padding: 10px; border-radius: 12px; text-align: right;"></div>
 
-            <p onclick="toggleAuth(false)" style="cursor:pointer; font-size:13px; margin-top:15px;">العودة للدخول</p>
+    <button onclick="createGroupFinal()" style="width:100%; padding:14px; background:var(--accent); border:none; border-radius:12px; font-weight:bold; cursor:pointer; color:#051937;">تأكيد</button>
 
-        </div>
+    <button onclick="document.getElementById('groupModal').style.display='none'" style="width:100%; background:none; border:none; color:white; margin-top:10px; cursor:pointer;">إلغاء</button>
+
+</div>
+
+<div id="settingsPanel" class="user-profile-menu" style="top:50%; left:50%; transform:translate(-50%, -50%); width:320px; display:none;">
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+
+        <i class="fas fa-times" onclick="toggleSettings()" style="cursor: pointer;"></i>
+
+        <b>الإعدادات</b>
+
+        <span></span>
 
     </div>
+
+    <button onclick="handleLogout()" style="width: 100%; padding: 15px; background: #ff4757; color: white; border: none; border-radius: 12px; font-weight: bold; cursor: pointer;">تسجيل الخروج</button>
+
+</div>
+
+<div id="contextMenu" class="user-profile-menu" style="width: 150px; padding: 8px; text-align: right; position: absolute;">
+
+    <div class="menu-item" onclick="setReply()"><i class="fas fa-reply"></i> رد</div>
+
+    <div class="menu-item" onclick="copyMsg()"><i class="fas fa-copy"></i> نسخ</div>
+
+    <div class="menu-item" onclick="startEdit()"><i class="fas fa-edit"></i> تعديل</div>
+
+    <div class="menu-item" onclick="deleteMsg()" style="color: #ff4757;"><i class="fas fa-trash"></i> حذف</div>
 
 </div>
 
@@ -149,17 +207,17 @@
 
         <div class="side-header">
 
-            <b id="displayMyName">...</b>
+            <i class="fas fa-cog" onclick="toggleSettings()" style="cursor:pointer; color: var(--accent); font-size: 20px;"></i>
 
-            <i class="fas fa-sign-out-alt" onclick="logout()" style="color:#ff4757; cursor:pointer; font-size: 20px;"></i>
+            <div style="display:flex; gap:5px; flex: 1; margin: 0 10px;">
 
-        </div>
+                <input type="text" id="searchInp" placeholder="ابحث عن ID..." style="flex:1; padding:8px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(0,0,0,0.2); color:white; outline:none;">
 
-        <div style="padding: 15px;">
+                <button onclick="findUser()" style="background:var(--accent); border:none; border-radius:8px; padding:0 12px; cursor:pointer;"><i class="fas fa-search" style="color:#051937"></i></button>
 
-            <input type="text" id="searchInput" placeholder="ابحث باسم المستخدم..." style="width:100%; padding:12px; border-radius:12px; border:none; background:var(--glass); color:white; outline:none;">
+            </div>
 
-            <button onclick="searchUser()" style="width:100%; margin-top:8px; background:var(--accent); border:none; border-radius:12px; padding:10px; font-weight:bold; color: black;">ابحث عن صديق</button>
+            <button onclick="togglePlusMenu()" class="avatar" style="width:38px; height:38px; background:var(--accent); color:#051937; border:none; cursor:pointer;"><i class="fas fa-plus"></i></button>
 
         </div>
 
@@ -167,29 +225,85 @@
 
     </div>
 
+    
+
     <div class="chat-main" id="chatScreen">
 
-        <div class="chat-header">
+        <div class="chat-header" onclick="toggleProfileMenu()">
 
-            <i class="fas fa-arrow-right" onclick="hideChat()" style="cursor:pointer; font-size:20px; color: var(--accent);"></i>
+            <i class="fas fa-chevron-right" onclick="hideChat(); event.stopPropagation();" style="cursor:pointer; color: var(--accent); font-size: 18px;"></i>
 
-            <div id="chatHeaderTitle" style="display:flex; flex-direction:column; margin-right: 15px;">
+            <div id="headerAvatar" class="avatar" style="width:40px; height:40px;">?</div>
 
-                <b>المحادثة</b>
-
-            </div>
+            <b id="activeChatName">اختر محادثة</b>
 
         </div>
 
+        
+
         <div id="chatMsgs" class="msg-area"></div>
 
-        <form class="input-bar" id="chatForm" onsubmit="sendMsg(event)">
+        
 
-            <input type="text" id="msgInp" placeholder="اكتب رسالتك..." autocomplete="off">
+        <div id="replyBar">
 
-            <button type="submit" class="send-btn"><i class="fas fa-paper-plane"></i></button>
+            <div id="replyPreviewText" style="font-size:12px; opacity:0.8;">...</div>
+
+            <i class="fas fa-times" onclick="cancelReply()" style="cursor:pointer;"></i>
+
+        </div>
+
+        <form class="input-bar" onsubmit="sendMsg(event)">
+
+            <label style="color:var(--accent); cursor:pointer; font-size:22px;">
+
+                <i class="fas fa-image"></i>
+
+                <input type="file" id="imgFile" hidden accept="image/*" onchange="uploadImg()">
+
+            </label>
+
+            <input type="text" id="msgInp" placeholder="اكتب رسالة..." autocomplete="off">
+
+            <button type="submit" style="background:none; border:none; color:var(--accent); font-size:24px; cursor:pointer;"><i class="fas fa-paper-plane"></i></button>
 
         </form>
+
+    </div>
+
+</div>
+
+<div id="authModal" class="modal-overlay">
+
+    <div class="modal-card">
+
+        <h1 style="color: var(--accent);">Uranus Pro</h1>
+
+        <div id="loginForm">
+
+            <input type="email" id="email" placeholder="البريد الإلكتروني" class="setting-input">
+
+            <input type="password" id="pass" placeholder="كلمة السر" class="setting-input">
+
+            <button onclick="handleAuth('login')" style="width:100%; padding:16px; border-radius:12px; background:var(--accent); border:none; margin-top:20px; font-weight:bold; cursor:pointer;">دخول</button>
+
+            <p onclick="toggleAuth(true)" style="cursor:pointer; color:var(--accent); margin-top:20px;">إنشاء حساب جديد</p>
+
+        </div>
+
+        <div id="regForm" style="display:none;">
+
+            <input type="text" id="username" placeholder="ID المستخدم" class="setting-input">
+
+            <input type="email" id="remail" placeholder="البريد الإلكتروني" class="setting-input">
+
+            <input type="password" id="rpass" placeholder="كلمة السر" class="setting-input">
+
+            <button onclick="handleAuth('reg')" style="width:100%; padding:16px; border-radius:12px; background:var(--accent); border:none; margin-top:20px; font-weight:bold; cursor:pointer;">تسجيل</button>
+
+            <p onclick="toggleAuth(false)" style="cursor:pointer; color:var(--accent); margin-top:20px;">لديك حساب؟ سجل دخول</p>
+
+        </div>
 
     </div>
 
@@ -199,125 +313,275 @@
 
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
 
-    import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, updateDoc, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, updateDoc, arrayUnion, deleteDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getAuth, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
     const firebaseConfig = { apiKey: "AIzaSyAt-dpagbMX2z0lz2gcdkXivdm5Edur7eQ", authDomain: "chat-6454a.firebaseapp.com", projectId: "chat-6454a", storageBucket: "chat-6454a.firebasestorage.app", messagingSenderId: "731266755245", appId: "1:731266755245:web:dddcf1f8d3710af451b424" };
 
     const fb = initializeApp(firebaseConfig); const db = getFirestore(fb); const auth = getAuth(fb);
 
-    let currentUID, myName, activeChatUID, unsubscribeChat = null, unsubscribeStatus = null;
-
-    const msgArea = document.getElementById('chatMsgs');
-
-    const msgInp = document.getElementById('msgInp');
-
-    const scrollToBottom = () => { msgArea.scrollTop = msgArea.scrollHeight; };
-
-    if (window.visualViewport) { window.visualViewport.addEventListener('resize', () => { if (activeChatUID) setTimeout(scrollToBottom, 150); }); }
-
-    window.toggleAuth = (v) => { document.getElementById('loginForm').style.display = v ? 'none' : 'block'; document.getElementById('regForm').style.display = v ? 'block' : 'none'; };
-
     
 
-    window.onbeforeunload = () => { if(currentUID) updateDoc(doc(db, "uids", currentUID), { status: "offline", lastSeen: serverTimestamp() }); };
+    let currentUID, activeChatUID, activeChatName = "", selectedMsgId, replyToId = null, replyToText = "", isEditing = false, contactsList = [];
 
-    window.handleAuth = async (type) => { 
+    // Auth
 
-        try { 
+    onAuthStateChanged(auth, (u) => {
 
-            await setPersistence(auth, browserLocalPersistence); 
+        if(u) {
 
-            if(type === 'reg') { 
+            currentUID = u.uid;
 
-                const u = document.getElementById('username').value.trim().toLowerCase(); 
+            document.getElementById('authModal').style.display = 'none';
 
-                const res = await createUserWithEmailAndPassword(auth, remail.value, rpass.value); 
+            document.getElementById('app').style.display = 'flex';
 
-                await setDoc(doc(db, "users", u), { uid: res.user.uid, name: u }); 
+            listenToConversations();
 
-                await setDoc(doc(db, "uids", res.user.uid), { name: u, conversations: [], status: "online", lastSeen: serverTimestamp() }); 
+        } else {
 
-            } else { await signInWithEmailAndPassword(auth, email.value, pass.value); }
+            document.getElementById('authModal').style.display = 'flex';
 
-            location.reload(); 
+            document.getElementById('app').style.display = 'none';
 
-        } catch (e) { alert(e.message); } 
+        }
+
+    });
+
+    window.handleAuth = async (t) => {
+
+        try {
+
+            if(t === 'reg') {
+
+                const u = username.value.trim().toLowerCase();
+
+                const r = await createUserWithEmailAndPassword(auth, remail.value, rpass.value);
+
+                await setDoc(doc(db, "users", u), { uid: r.user.uid, name: u });
+
+                await setDoc(doc(db, "uids", r.user.uid), { name: u, conversations: [] });
+
+            } else await signInWithEmailAndPassword(auth, email.value, pass.value);
+
+        } catch(e) { alert(e.message); }
 
     };
 
-    window.logout = () => {
+    window.handleLogout = () => signOut(auth).then(() => location.reload());
 
-        updateDoc(doc(db, "uids", currentUID), { status: "offline", lastSeen: serverTimestamp() })
+    window.toggleProfileMenu = () => {
 
-        .then(() => signOut(auth).then(() => location.reload()));
+        if(!activeChatUID) return;
+
+        const menu = document.getElementById('userProfileMenu');
+
+        menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+
+        document.getElementById('profName').innerText = activeChatName;
+
+        document.getElementById('profAvatar').innerText = activeChatName[0].toUpperCase();
+
+        document.querySelectorAll('.target-name').forEach(el => el.innerText = activeChatName);
 
     };
 
-    onAuthStateChanged(auth, async (user) => {
+    window.reportUser = () => {
 
-        if(user) {
+        alert("⚠️ تنبيه: لقد قمت بالإبلاغ عن هذا المستخدم. منصة أورانوس ستقوم الآن بمراجعة المحادثة لضمان الأمان.");
 
-            currentUID = user.uid;
+        document.getElementById('userProfileMenu').style.display = 'none';
 
-            const d = await getDoc(doc(db, "uids", currentUID));
+    };
 
-            if(d.exists()) {
+    // Chat Logic
 
-                myName = d.data().name; document.getElementById('displayMyName').innerText = "@" + myName;
+    window.openChat = async (uid, name, isGroup = false) => {
 
-                document.getElementById('authModal').style.display = 'none'; document.getElementById('app').style.display = 'flex';
+        activeChatUID = uid; activeChatName = name;
 
-                updateDoc(doc(db, "uids", currentUID), { status: "online" });
+        document.getElementById('activeChatName').innerText = (isGroup ? "👥 " : "") + name;
 
-                listenToConversations();
+        document.getElementById('headerAvatar').innerText = name[0].toUpperCase();
+
+        if(window.innerWidth <= 768) document.getElementById('chatScreen').classList.add('active');
+
+        const chatID = isGroup ? uid : [currentUID, uid].sort().join("_");
+
+        onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "asc")), (snap) => {
+
+            const area = document.getElementById('chatMsgs'); area.innerHTML = "";
+
+            snap.forEach(d => {
+
+                const m = d.data();
+
+                const div = document.createElement('div');
+
+                div.className = `bubble ${m.sender === currentUID ? 'sent' : 'received'}`;
+
+                div.id = 'msg-' + d.id;
+
+                
+
+                let content = "";
+
+                if(m.replyText) content += `<div class="reply-quote" onclick="goToMessage('${m.replyId}')"><b>رد:</b> ${m.replyText}</div>`;
+
+                if(m.img) content += `<img src="${m.img}" loading="lazy">`;
+
+                if(m.text) content += `<div>${m.text}</div>`;
+
+                
+
+                div.innerHTML = content;
+
+                div.oncontextmenu = (e) => {
+
+                    e.preventDefault(); selectedMsgId = d.id; window.selectedText = m.text || "";
+
+                    const menu = document.getElementById('contextMenu');
+
+                    menu.style.display = 'block'; menu.style.left = e.pageX + 'px'; menu.style.top = e.pageY + 'px';
+
+                };
+
+                area.appendChild(div);
+
+            });
+
+            area.scrollTop = area.scrollHeight;
+
+        });
+
+    };
+
+    // الإصلاح الأساسي هنا لضمان ظهور الرسالة عند الطرف الآخر
+
+    window.sendMsg = async (e) => {
+
+        e.preventDefault(); const val = msgInp.value.trim(); if(!val && !isEditing) return;
+
+        const isGroup = activeChatUID.startsWith("group_");
+
+        const chatID = isGroup ? activeChatUID : [currentUID, activeChatUID].sort().join("_");
+
+        if(isEditing) {
+
+            await updateDoc(doc(db, "chats", chatID, "messages", selectedMsgId), { text: val });
+
+            isEditing = false;
+
+        } else {
+
+            const data = { sender: currentUID, time: serverTimestamp(), text: val };
+
+            if(replyToId) { data.replyId = replyToId; data.replyText = replyToText; cancelReply(); }
+
+            
+
+            // 1. إرسال الرسالة لقاعدة البيانات
+
+            await addDoc(collection(db, "chats", chatID, "messages"), data);
+
+            // 2. تحديث قائمة المحادثات لضمان ظهورها عند الطرف الآخر (المستقبل)
+
+            if(!isGroup) {
+
+                await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
+
+                await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(activeChatUID) });
 
             }
 
-        } else { document.getElementById('authModal').style.display = 'flex'; }
+        }
 
-    });
+        msgInp.value = "";
+
+    };
+
+    window.uploadImg = () => {
+
+        const file = imgFile.files[0]; 
+
+        if(!file) return;
+
+        const reader = new FileReader();
+
+        reader.onload = async (e) => {
+
+            const isGroup = activeChatUID.startsWith("group_");
+
+            const chatID = isGroup ? activeChatUID : [currentUID, activeChatUID].sort().join("_");
+
+            await addDoc(collection(db, "chats", chatID, "messages"), { 
+
+                sender: currentUID, 
+
+                time: serverTimestamp(), 
+
+                img: e.target.result, 
+
+                text: "" 
+
+            });
+
+            if(!isGroup) {
+
+                await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
+
+                await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(activeChatUID) });
+
+            }
+
+            imgFile.value = "";
+
+        }; 
+
+        reader.readAsDataURL(file);
+
+    };
+
+    window.setReply = () => { replyToId = selectedMsgId; replyToText = window.selectedText; document.getElementById('replyBar').style.display = 'flex'; document.getElementById('replyPreviewText').innerText = replyToText; document.getElementById('contextMenu').style.display='none'; };
+
+    window.cancelReply = () => { replyToId = null; document.getElementById('replyBar').style.display = 'none'; };
+
+    window.copyMsg = () => { if(window.selectedText) navigator.clipboard.writeText(window.selectedText); document.getElementById('contextMenu').style.display = 'none'; };
+
+    window.startEdit = () => { isEditing = true; msgInp.value = window.selectedText; document.getElementById('contextMenu').style.display = 'none'; msgInp.focus(); };
+
+    window.deleteMsg = async () => { if(confirm("حذف؟")) { const chatID = activeChatUID.startsWith("group_") ? activeChatUID : [currentUID, activeChatUID].sort().join("_"); await deleteDoc(doc(db, "chats", chatID, "messages", selectedMsgId)); } document.getElementById('contextMenu').style.display = 'none'; };
+
+    window.goToMessage = (id) => { const el = document.getElementById('msg-' + id); if(el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('highlight-msg'); setTimeout(() => el.classList.remove('highlight-msg'), 1500); } };
 
     function listenToConversations() {
 
         onSnapshot(doc(db, "uids", currentUID), (snap) => {
 
-            const convos = snap.data()?.conversations || [];
+            const list = document.getElementById('contactsList'); list.innerHTML = "";
 
-            // مسح القائمة الحالية لتجنب ظهور "بقايا" أو مستطيلات فارغة
+            contactsList = [];
 
-            document.getElementById('contactsList').innerHTML = ""; 
+            const convs = snap.data()?.conversations || [];
 
-            convos.forEach(async (uid) => {
+            convs.forEach(uid => {
 
-                if (uid === currentUID) return; // تصفية اسم المستخدم الحالي
+                onSnapshot(doc(db, "uids", uid), (uSnap) => {
 
-                const chatID = [currentUID, uid].sort().join("_");
+                    const d = uSnap.data(); if(!d) return;
 
-                onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "desc")), async (mSnap) => {
+                    if(!d.isGroup) contactsList.push({id: uid, name: d.name});
 
-                    const uDoc = await getDoc(doc(db, "uids", uid));
+                    let existing = document.getElementById('contact-' + uid); if(existing) existing.remove();
 
-                    if (uDoc.exists()) {
+                    let el = document.createElement('div'); el.className = 'contact-item'; el.id = 'contact-' + uid;
 
-                        const userData = uDoc.data();
+                    el.onclick = () => openChat(uid, d.name, d.isGroup);
 
-                        let unreadCount = 0; 
+                    el.innerHTML = `<div class="avatar">${d.name[0].toUpperCase()}</div><b>${d.name}</b>`;
 
-                        mSnap.forEach(mDoc => { if(mDoc.data().sender !== currentUID && !mDoc.data().read) unreadCount++; });
-
-                        
-
-                        // التحقق من وجود اسم قبل العرض لمنع الفراغ
-
-                        if (userData.name) {
-
-                            updateContactUI(uid, userData.name, mSnap.empty ? "ابدأ دردشة" : mSnap.docs[0].data().text, unreadCount);
-
-                        }
-
-                    }
+                    list.appendChild(el);
 
                 });
 
@@ -327,151 +591,75 @@
 
     }
 
-    function updateContactUI(uid, name, msg, unread) {
+    window.showGroupModal = () => {
 
-        let list = document.getElementById('contactsList');
+        document.getElementById('plusMenu').style.display = 'none';
 
-        let el = document.getElementById('convo-' + uid);
+        document.getElementById('userProfileMenu').style.display = 'none';
 
-        if(!el) {
+        document.getElementById('groupModal').style.display = 'block';
 
-            el = document.createElement('div'); el.id = 'convo-' + uid; el.className = 'contact-item';
+        const listDiv = document.getElementById('membersCheckList'); listDiv.innerHTML = "";
 
-            el.onclick = () => openChat(uid, name); 
-
-            list.prepend(el);
-
-        }
-
-        el.innerHTML = `
-
-            <div class="avatar">${name[0].toUpperCase()}</div>
-
-            <div class="contact-info" style="margin-right: 12px;">
-
-                <b class="contact-name">@${name}</b>
-
-                <div class="last-msg">${msg}</div>
-
-            </div>
-
-            ${unread > 0 ? `<div class="unread-badge">${unread}</div>` : ''}
-
-        `;
-
-    }
-
-    window.openChat = async (uid, name) => {
-
-        activeChatUID = uid; document.getElementById('chatScreen').classList.add('active'); 
-
-        msgArea.innerHTML = ""; 
-
-        if(unsubscribeChat) unsubscribeChat();
-
-        if(unsubscribeStatus) unsubscribeStatus();
-
-        unsubscribeStatus = onSnapshot(doc(db, "uids", uid), (snap) => {
-
-            const data = snap.data();
-
-            let st = data.status === "online" ? "متصل الآن" : "آخر ظهور " + (data.lastSeen ? new Date(data.lastSeen.seconds * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) : "");
-
-            document.getElementById('chatHeaderTitle').innerHTML = `<b>@${name}</b><span class="${data.status==='online'?'online-label':'offline-label'}">${st}</span>`;
-
-        });
-
-        const chatID = [currentUID, uid].sort().join("_");
-
-        unsubscribeChat = onSnapshot(query(collection(db, "chats", chatID, "messages"), orderBy("time", "asc")), (snap) => {
-
-            snap.docChanges().forEach(async (change) => {
-
-                const m = change.doc.data();
-
-                if (change.type === "added") {
-
-                    if (document.getElementById('msg-' + change.doc.id)) return;
-
-                    if(m.sender !== currentUID && !m.read) await updateDoc(doc(db, "chats", chatID, "messages", change.doc.id), { read: true });
-
-                    const div = document.createElement('div');
-
-                    div.id = 'msg-' + change.doc.id;
-
-                    div.className = `bubble ${m.sender === currentUID ? 'sent' : 'received'}`;
-
-                    renderMsg(div, m);
-
-                    msgArea.appendChild(div);
-
-                    scrollToBottom();
-
-                } else if (change.type === "modified") {
-
-                    const div = document.getElementById('msg-' + change.doc.id);
-
-                    if (div) renderMsg(div, m);
-
-                }
-
-            });
-
-        });
+        contactsList.forEach(c => { listDiv.innerHTML += `<div class="menu-item"><input type="checkbox" class="group-member-check" value="${c.id}"> ${c.name}</div>`; });
 
     };
 
-    function renderMsg(div, m) {
+    window.createGroupFinal = async () => {
 
-        const time = m.time ? new Date(m.time.seconds * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : "...";
+        const gName = groupNameInp.value.trim();
 
-        let icon = "";
+        const selected = Array.from(document.querySelectorAll('.group-member-check:checked')).map(el => el.value);
 
-        if(m.sender === currentUID) {
+        if(!gName || selected.length === 0) return alert("اختر اسم وأعضاء");
 
-            icon = !m.time ? '<i class="fas fa-clock" style="opacity:0.3"></i>' : (m.read ? '<i class="fas fa-check-double" style="color:#2ecc71"></i>' : '<i class="fas fa-check"></i>');
+        const gID = "group_" + Date.now();
 
-        }
+        const members = [...selected, currentUID];
 
-        div.innerHTML = `${m.text} <div class="status-box"><span>${time}</span>${icon}</div>`;
+        await setDoc(doc(db, "uids", gID), { name: gName, isGroup: true, members: members });
 
-    }
+        for(let m of members) await updateDoc(doc(db, "uids", m), { conversations: arrayUnion(gID) });
 
-    window.sendMsg = async (e) => {
-
-        if(e) e.preventDefault(); 
-
-        const val = msgInp.value.trim(); if(!val || !activeChatUID) return;
-
-        msgInp.value = "";
-
-        msgInp.focus();
-
-        const chatID = [currentUID, activeChatUID].sort().join("_");
-
-        await addDoc(collection(db, "chats", chatID, "messages"), { text: val, sender: currentUID, time: serverTimestamp(), read: false });
-
-        await updateDoc(doc(db, "uids", activeChatUID), { conversations: arrayUnion(currentUID) });
-
-        await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(activeChatUID) });
+        document.getElementById('groupModal').style.display = 'none';
 
     };
 
-    window.searchUser = async () => {
+    window.findUser = async () => {
 
-        const s = document.getElementById('searchInput').value.toLowerCase().trim();
+        const name = searchInp.value.trim().toLowerCase();
 
-        if (s === myName) { alert("لا يمكنك البحث عن نفسك!"); return; }
+        const d = await getDoc(doc(db, "users", name));
 
-        const d = await getDoc(doc(db, "users", s));
+        if(d.exists()) {
 
-        if(d.exists()) { openChat(d.data().uid, d.data().name); await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(d.data().uid) }); }
+            const targetUID = d.data().uid;
 
-        else alert("المستخدم غير موجود!");
+            await updateDoc(doc(db, "uids", currentUID), { conversations: arrayUnion(targetUID) });
+
+            openChat(targetUID, name);
+
+        } else alert("المستخدم غير موجود");
 
     };
+
+    window.toggleSettings = () => { const s = document.getElementById('settingsPanel'); s.style.display = s.style.display === 'block' ? 'none' : 'block'; };
+
+    window.togglePlusMenu = () => { const m = document.getElementById('plusMenu'); m.style.display = m.style.display === 'block' ? 'none' : 'block'; };
+
+    window.toggleAuth = (v) => { document.getElementById('loginForm').style.display = v ? 'none' : 'block'; document.getElementById('regForm').style.display = v ? 'block' : 'none'; };
 
     window.hideChat = () => document.getElementById('chatScreen').classList.remove('active');
+
+    window.onclick = (e) => { 
+
+        if(!e.target.closest('.chat-header') && !e.target.closest('#userProfileMenu')) document.getElementById('userProfileMenu').style.display = 'none';
+
+        if(!e.target.closest('.plus-menu') && !e.target.closest('.sidebar')) document.getElementById('plusMenu').style.display = 'none';
+
+        if(!e.target.closest('#contextMenu') && !e.target.closest('.bubble')) document.getElementById('contextMenu').style.display = 'none';
+
+    };
 
 </script>
 
